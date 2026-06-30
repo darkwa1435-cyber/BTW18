@@ -9,7 +9,7 @@ string tinh[MAX] ={"Ha Noi","Thai Nguyen","Bac Ninh","Bac Giang","Uong Bi","Hai 
                    "Hung Yen","Phu Ly","Hoa Binh","Son Tay"};
 int a[MAX][MAX];
 
-void creategraph()
+void create_graph()
 {
     for(int i = 0; i < MAX; i++)
         for(int j = 0; j < MAX; j++)
@@ -116,5 +116,20 @@ void Dijkstra(int s, int t)
         if(i != 0)
             cout << " -> ";
     }
-    cout << "\nTong trong so: " << d[t] << endl;
+    cout << "\n Tong trong so: \n" << d[t] << endl;
+}
+int main()
+{
+    create_graph();
+
+    in_ten_cua_cac_dinh();
+    in_ma_tran_ke();
+
+    // Điểm đầu s = 9 (Hoa Binh), Điểm cuối t = 4 (Uong Bi)
+    int s = 9, t = 4; 
+    
+    cout << "\n Dijkstra: ";
+    Dijkstra(s, t);
+
+    return 0;
 }
